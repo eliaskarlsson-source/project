@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Lägg till spelhistorik - Casino Royale{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div style="margin-bottom: var(--spacing-lg);">
+        <a href="{{ url_for('history') }}" class="btn btn-secondary">
+            ← Tillbaka till historik
+        </a>
+    </div>
+
+    <div class="form-container">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title text-center">➕ Lägg till spelhistorik</h1>
+                <p class="text-center" style="color: var(--text-gray);">
+                    Lägg till en manuell post i din spelhistorik
+                </p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('add_history') }}">
+                <div class="form-group">
+                    <label for="game_name">Spelnamn *</label>
+                    <select id="game_name" name="game_name" class="form-control" required>
+                        <option value="">Välj spel...</option>
+                        <option value="Tärningsspel">🎲 Tärningsspel</option>
+                        <option value="Blackjack">🃏 Blackjack</option>
+                        <option value="Roulette">🎡 Roulette</option>
+                        <option value="Övrigt">🎰 Övrigt</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bet_amount">Insatsbelopp (kr) *</label>
+                    <input 
+                        type="number" 
+                        id="bet_amount" 
+                        name="bet_amount" 
+                        class="form-control" 
+                        step="0.01"
+                        min="0"
+                        required
+                        placeholder="100.00"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="result">Resultat *</label>
+                    <select id="result" name="result" class="form-control" required>
+                        <option value="">Välj resultat...</option>
+                        <option value="win">✅ Vinst</option>
+                        <option value="near_win">👍 Nära vinst</option>
+                        <option value="push">🤝 Oavgjort</option>
+                        <option value="loss">❌ Förlust</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="winnings">Vinst/Förlust (kr) *</label>
+                    <input 
+                        type="number" 
+                        id="winnings" 
+                        name="winnings" 
+                        class="form-control" 
+                        step="0.01"
+                        required
+                        placeholder="200.00 (positivt för vinst, negativt för förlust)"
+                    >
+                    <small style="color: var(--text-gray); font-size: 0.85rem;">
+                        Använd positivt tal för vinst (t.ex. 200) och negativt för förlust (t.ex. -100)
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Anteckningar</label>
+                    <textarea 
+                        id="notes" 
+                        name="notes" 
+                        class="form-control" 
+                        rows="4"
+                        placeholder="Lägg till eventuella anteckningar om spelet..."
+                        style="resize: vertical;"
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">
+                    ➕ Lägg till historik
+                </button>
+            </form>
+        </div>
+
+        <div class="card" style="margin-top: var(--spacing-md);">
+            <div style="color: var(--text-gray); font-size: 0.9rem;">
+                <h3 style="color: var(--accent-green); margin-bottom: var(--spacing-sm);">
+                    ℹ️ Information
+                </h3>
+                <p>
+                    Denna funktion låter dig manuellt lägga till spelhistorik för spel 
+                    som spelats utanför systemet eller för att hålla koll på andra spelaktiviteter.
+                </p>
+                <p style="margin-top: var(--spacing-sm);">
+                    Observera att manuellt tillagda poster inte påverkar ditt saldo i systemet.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

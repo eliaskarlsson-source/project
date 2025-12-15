@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game_name }} - Casino Royale{% endblock %}
+
+{% block game_name %}{{ game_name }}{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div style="margin-bottom: var(--spacing-lg);">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+            ← Tillbaka till dashboard
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h1 class="card-title text-center">
+                {% if game_name == 'Tärningsspel' %}🎲 Tärningsspel
+                {% elif game_name == 'Blackjack' %}🃏 Blackjack
+                {% else %}🎰 {{ game_name }}
+                {% endif %}
+            </h1>
+            <p class="text-center" style="color: var(--text-gray);">
+                {{ game.description }}
+            </p>
+            <div style="text-align: center; margin-top: var(--spacing-sm);">
+                <span style="color: var(--text-gray);">
+                    Insats: {{ "%.0f"|format(game.min_bet) }} - {{ "%.0f"|format(game.max_bet) }} kr
+                </span>
+                <span style="margin: 0 var(--spacing-md); color: var(--accent-gold);">|</span>
+                <span style="color: var(--accent-gold); font-weight: bold;">
+                    Ditt saldo: {{ "%.2f"|format(user.balance) }} kr
+                </span>
+            </div>
+        </div>
+
+        {% if game_name == 'Tärningsspel' %}
+        <!-- Tärningsspel -->
+        <div class="game-area">
+            <h2 style="margin-bottom: var(--spacing-md);">Gissa summan av två tärningar!</h2>
+            <p style="color: var(--text-gray); margin-bottom: var(--spacing-lg);">
+                🎯 Exakt gissning = 5x vinst | 📍 Nära (±1) = 2x vinst
+            </p>
+
+            <div class="bet-controls">
+                <div>
+                    <label for="bet-amount" style="display: block; margin-bottom: var(--spacing-xs);">
+                        Insats (kr):
+                    </label>
+                    <input 
+                        type="number" 
+                        id="bet-amount" 
+                        class="form-control bet-input" 
+                        min="{{ game.min_bet }}" 
+                        max="{{ game.max_bet }}" 
+                        value="50"
+                        aria-label="Insatsbelopp"
+                    >
+                </div>
+                <div>
+                    <label for="guess-number" style="display: block; margin-bottom: var(--spacing-xs);">
+                        Din gissning (2-12):
+                    </label>
+                    <input 
+                        type="number" 
+                        id="guess-number" 
+                        class="form-control bet-input" 
+                        min="2" 
+                        max="12" 
+                        value="7"
+                        aria-label="Din gissning"
+                    >
+                </div>
+            </div>
+
+            <button id="play-dice" class="btn btn-gold" style="margin: var(--spacing-lg) 0;">
+                🎲 Kasta tärningar
+            </button>
+
+            <div id="dice-container" class="dice-container">
+                <!-- Tärningar visas här -->
+            </div>
+
+            <div id="game-result" style="margin-top: var(--spacing-lg);">
+                <!-- Resultat visas här -->
+            </div>
+        </div>
+
+        {% elif game_name == 'Blackjack' %}
+        <!-- Blackjack -->
+        <div class="game-area">
+            <h2 style="margin-bottom: var(--spacing-md);">Försök komma så nära 21 som möjligt!</h2>
+            <p style="color: var(--text-gray); margin-bottom: var(--spacing-lg);">
+                🃏 Slå dealern utan att gå över 21 | 💰 Vinst ger 2x insatsen
+            </p>
+
+            <div class="bet-controls">
+                <div>
+                    <label for="bet-amount" style="display: block; margin-bottom: var(--spacing-xs);">
+                        Insats (kr):
+                    </label>
+                    <input 
+                        type="number" 
+                        id="bet-amount" 
+                        class="form-control bet-input" 
+                        min="{{ game.min_bet }}" 
+                        max="{{ game.max_bet }}" 
+                        value="100"
+                        aria-label="Insatsbelopp"
+                    >
+                </div>
+                <button id="start-blackjack" class="btn btn-gold">
+                    🃏 Starta spel
+                </button>
+            </div>
+
+            <div style="margin: var(--spacing-xl) 0;">
+                <div style="margin-bottom: var(--spacing-lg);">
+                    <h3 style="color: var(--accent-green); margin-bottom: var(--spacing-sm);">
+                        Dealer
+                    </h3>
+                    <div id="dealer-cards" class="cards-container">
+                        <!-- Dealerns kort visas här -->
+                    </div>
+                    <p id="dealer-total" style="color: var(--text-gray); margin-top: var(--spacing-sm);">
+                        <!-- Total visas här -->
+                    </p>
+                </div>
+
+                <div>
+                    <h3 style="color: var(--accent-gold); margin-bottom: var(--spacing-sm);">
+                        Du
+                    </h3>
+                    <div id="player-cards" class="cards-container">
+                        <!-- Spelarens kort visas här -->
+                    </div>
+                    <p id="player-total" style="color: var(--text-gray); margin-top: var(--spacing-sm);">
+                        <!-- Total visas här -->
+                    </p>
+                </div>
+            </div>
+
+            <div class="bet-controls">
+                <button id="hit-button" class="btn btn-primary" disabled>
+                    🃏 Dra kort
+                </button>
+                <button id="stand-button" class="btn btn-secondary" disabled>
+                    ✋ Stanna
+                </button>
+            </div>
+
+            <div id="game-result" style="margin-top: var(--spacing-lg);">
+                <!-- Resultat visas här -->
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Spelinstruktioner -->
+        <div style="margin-top: var(--spacing-xl); padding-top: var(--spacing-lg); border-top: 2px solid var(--secondary-dark);">
+            <h3 style="color: var(--accent-green); margin-bottom: var(--spacing-md);">
+                📖 Spelregler
+            </h3>
+            {% if game_name == 'Tärningsspel' %}
+            <ul style="color: var(--text-gray); line-height: 2;">
+                <li>Välj din insats och gissa summan av två tärningar (2-12)</li>
+                <li>Perfekt gissning = 5x din insats</li>
+                <li>Nära gissning (±1) = 2x din insats</li>
+                <li>Fel gissning = du förlorar insatsen</li>
+            </ul>
+            {% elif game_name == 'Blackjack' %}
+            <ul style="color: var(--text-gray); line-height: 2;">
+                <li>Målet är att komma närmare 21 än dealern utan att gå över</li>
+                <li>Klicka "Dra kort" för att få fler kort</li>
+                <li>Klicka "Stanna" när du är nöjd med din hand</li>
+                <li>Dealern drar kort automatiskt tills minst 17</li>
+                <li>Vinner du får du 2x din insats</li>
+                <li>Oavgjort = du får tillbaka din insats</li>
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

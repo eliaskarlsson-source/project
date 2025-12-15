@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Spelhistorik - Casino Royale{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+        <h1 style="color: var(--accent-green);">📊 Din spelhistorik</h1>
+        <a href="{{ url_for('add_history') }}" class="btn btn-primary">
+            ➕ Lägg till manuell post
+        </a>
+    </div>
+
+    {% if games %}
+    <div class="card">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Spel</th>
+                        <th>Insats</th>
+                        <th>Resultat</th>
+                        <th>Vinst/Förlust</th>
+                        <th>Saldo efter</th>
+                        <th>Datum</th>
+                        <th>Anteckningar</th>
+                        <th>Åtgärder</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for game in games %}
+                    <tr>
+                        <td>{{ game.id }}</td>
+                        <td>
+                            {% if game.game_name == 'Tärningsspel' %}🎲
+                            {% elif game.game_name == 'Blackjack' %}🃏
+                            {% else %}🎰
+                            {% endif %}
+                            {{ game.game_name }}
+                        </td>
+                        <td>{{ "%.2f"|format(game.bet_amount) }} kr</td>
+                        <td>
+                            {% if game.result == 'win' %}
+                                <span class="result-win">✅ Vinst</span>
+                            {% elif game.result == 'near_win' %}
+                                <span class="result-win">👍 Nära</span>
+                            {% elif game.result == 'push' %}
+                                <span class="result-push">🤝 Oavgjort</span>
+                            {% else %}
+                                <span class="result-loss">❌ Förlust</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if game.winnings > 0 %}
+                                <span class="result-win">+{{ "%.2f"|format(game.winnings) }} kr</span>
+                            {% elif game.winnings < 0 %}
+                                <span class="result-loss">{{ "%.2f"|format(game.winnings) }} kr</span>
+                            {% else %}
+                                <span class="result-push">{{ "%.2f"|format(game.winnings) }} kr</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ "%.2f"|format(game.balance_after) }} kr</td>
+                        <td>{{ game.played_at }}</td>
+                        <td>
+                            {% if game.notes %}
+                                {{ game.notes[:50] }}{% if game.notes|length > 50 %}...{% endif %}
+                            {% else %}
+                                <span style="color: var(--text-gray);">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="flex gap-1">
+                                <a href="{{ url_for('edit_history', id=game.id) }}" 
+                                   class="btn btn-secondary" 
+                                   style="padding: var(--spacing-xs) var(--spacing-sm); font-size: 0.9rem;"
+                                   aria-label="Redigera post">
+                                    ✏️
+                                </a>
+                                <form method="POST" 
+                                      action="{{ url_for('delete_history', id=game.id) }}" 
+                                      style="display: inline;"
+                                      onsubmit="return confirmDelete(event, 'denna spelhistorik')">
+                                    <button type="submit" 
+                                            class="btn btn-danger" 
+                                            style="padding: var(--spacing-xs) var(--spacing-sm); font-size: 0.9rem;"
+                                            aria-label="Radera post">
+                                        🗑️
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Statistik -->
+    <div class="stats-grid" style="margin-top: var(--spacing-xl);">
+        <div class="stat-card">
+            <div class="stat-value">{{ games|length }}</div>
+            <div class="stat-label">Totalt antal spel</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">
+                {{ games|selectattr('result', 'in', ['win', 'near_win'])|list|length }}
+            </div>
+            <div class="stat-label">Antal vinster</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">
+                {{ games|selectattr('result', 'equalto', 'loss')|list|length }}
+            </div>
+            <div class="stat-label">Antal förluster</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" style="font-size: 1.8rem;">
+                {% set total_winnings = games|sum(attribute='winnings') %}
+                {% if total_winnings > 0 %}
+                    <span class="result-win">+{{ "%.2f"|format(total_winnings) }}</span>
+                {% elif total_winnings < 0 %}
+                    <span class="result-loss">{{ "%.2f"|format(total_winnings) }}</span>
+                {% else %}
+                    <span class="result-push">{{ "%.2f"|format(total_winnings) }}</span>
+                {% endif %}
+            </div>
+            <div class="stat-label">Total vinst/förlust (kr)</div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="card text-center">
+        <h2 style="color: var(--accent-green); margin-bottom: var(--spacing-md);">
+            Ingen spelhistorik ännu
+        </h2>
+        <p style="color: var(--text-gray); margin-bottom: var(--spacing-lg);">
+            Börja spela för att se din historik här!
+        </p>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-gold">
+            🎲 Börja spela
+        </a>
+    </div>
+    {% endif %}
+
+    <div style="margin-top: var(--spacing-lg);">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+            ← Tillbaka till dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

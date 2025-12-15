@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Logga in - Casino Royale{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container fade-in">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title text-center">🎰 Välkommen tillbaka!</h1>
+                <p class="text-center" style="color: var(--text-gray);">Logga in för att fortsätta spela</p>
+            </div>
+            
+            <form id="login-form" method="POST" action="{{ url_for('login') }}">
+                <div class="form-group">
+                    <label for="username">Användarnamn *</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        class="form-control" 
+                        required
+                        aria-required="true"
+                        autocomplete="username"
+                        autofocus
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Lösenord *</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        class="form-control" 
+                        required
+                        aria-required="true"
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">
+                    🎲 Logga in
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: var(--spacing-md); color: var(--text-gray);">
+                Inget konto ännu? 
+                <a href="{{ url_for('register') }}" style="color: var(--accent-green); text-decoration: none;">
+                    Registrera dig här
+                </a>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: var(--spacing-md);">
+            <div style="text-align: center;">
+                <h3 style="color: var(--accent-green); margin-bottom: var(--spacing-sm);">
+                    Ny spelare?
+                </h3>
+                <p style="color: var(--text-gray); margin-bottom: var(--spacing-md);">
+                    Få 1000 kr välkomstbonus när du registrerar dig idag!
+                </p>
+                <a href="{{ url_for('register') }}" class="btn btn-gold">
+                    🎁 Skapa konto nu
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

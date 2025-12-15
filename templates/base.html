@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Spela på Sveriges bästa online casino - Tärningsspel, Blackjack och mer!">
+    <title>{% block title %}Casino Royale{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-game="{% block game_name %}{% endblock %}">
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Huvudnavigation">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo" aria-label="Casino Royale Hem">
+                <span class="logo-icon">🎰</span>
+                <span>Casino Royale</span>
+            </a>
+            
+            <ul class="nav-links">
+                {% if session.user_id %}
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('history') }}">Spelhistorik</a></li>
+                    <li class="user-info">
+                        <span class="balance-display" aria-label="Ditt saldo">
+                            💰 <span id="user-balance">{% if user %}{{ "%.2f"|format(user.balance) }}{% endif %}</span> kr
+                        </span>
+                    </li>
+                    <li><span style="color: var(--text-gray);">👤 {{ session.username }}</span></li>
+                    <li><a href="{{ url_for('logout') }}" class="btn btn-secondary">Logga ut</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}" class="btn btn-primary">Logga in</a></li>
+                    <li><a href="{{ url_for('register') }}" class="btn btn-secondary">Registrera</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--secondary-dark); padding: var(--spacing-lg); text-align: center; margin-top: var(--spacing-xl);">
+        <div class="container">
+            <p style="color: var(--text-gray);">© 2024 Casino Royale - Spela ansvarsfullt</p>
+            <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: var(--spacing-sm);">
+                🔞 18+ | Stödlinjen: 020-819 100 | <a href="https://www.stodlinjen.se" style="color: var(--accent-green);">www.stodlinjen.se</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

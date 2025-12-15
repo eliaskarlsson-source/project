@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Registrera dig - Casino Royale{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container fade-in">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title text-center">🎰 Skapa konto</h1>
+                <p class="text-center" style="color: var(--text-gray);">Registrera dig och få 1000 kr att spela för!</p>
+            </div>
+            
+            <form id="register-form" method="POST" action="{{ url_for('register') }}">
+                <div class="form-group">
+                    <label for="username">Användarnamn *</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        class="form-control" 
+                        required 
+                        minlength="3"
+                        aria-required="true"
+                        aria-describedby="username-help"
+                        autocomplete="username"
+                    >
+                    <small id="username-help" style="color: var(--text-gray); font-size: 0.85rem;">
+                        Minst 3 tecken
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-post *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-control" 
+                        required
+                        aria-required="true"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Lösenord *</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        class="form-control" 
+                        required 
+                        minlength="6"
+                        aria-required="true"
+                        aria-describedby="password-help"
+                        autocomplete="new-password"
+                    >
+                    <small id="password-help" style="color: var(--text-gray); font-size: 0.85rem;">
+                        Minst 6 tecken
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Bekräfta lösenord *</label>
+                    <input 
+                        type="password" 
+                        id="confirm_password" 
+                        name="confirm_password" 
+                        class="form-control" 
+                        required
+                        aria-required="true"
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: var(--spacing-md);">
+                    🎁 Registrera och få bonus
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: var(--spacing-md); color: var(--text-gray);">
+                Har du redan ett konto? 
+                <a href="{{ url_for('login') }}" style="color: var(--accent-green); text-decoration: none;">
+                    Logga in här
+                </a>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: var(--spacing-md);">
+            <div style="text-align: center; color: var(--text-gray); font-size: 0.9rem;">
+                <p>🔞 Genom att registrera dig bekräftar du att du är 18 år eller äldre.</p>
+                <p style="margin-top: var(--spacing-sm);">
+                    Vi använder moderna säkerhetsmetoder för att skydda din data.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

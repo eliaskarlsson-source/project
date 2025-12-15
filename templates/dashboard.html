@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Casino Royale{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div class="hero" style="padding: var(--spacing-lg);">
+        <h1>Välkommen, {{ session.username }}! 🎉</h1>
+        <p style="font-size: 1.5rem; color: var(--accent-gold); margin: var(--spacing-md) 0;">
+            Ditt saldo: <strong>{{ "%.2f"|format(user.balance) }} kr</strong>
+        </p>
+    </div>
+
+    <section style="margin: var(--spacing-xl) 0;">
+        <h2 style="color: var(--accent-green); margin-bottom: var(--spacing-lg);">
+            🎮 Välj ditt spel
+        </h2>
+        
+        <div class="games-grid">
+            {% for game in games %}
+            <div class="game-card">
+                <div class="game-icon">
+                    {% if game.name == 'Tärningsspel' %}🎲
+                    {% elif game.name == 'Blackjack' %}🃏
+                    {% elif game.name == 'Roulette' %}🎡
+                    {% else %}🎰
+                    {% endif %}
+                </div>
+                <h3>{{ game.name }}</h3>
+                <p>{{ game.description }}</p>
+                <div class="game-meta">
+                    <span>Min: {{ "%.0f"|format(game.min_bet) }} kr</span>
+                    <span>Max: {{ "%.0f"|format(game.max_bet) }} kr</span>
+                </div>
+                {% if game.name in ['Tärningsspel', 'Blackjack'] %}
+                    <a href="{{ url_for('play_game', game_name=game.name) }}" 
+                       class="btn btn-primary" 
+                       style="margin-top: var(--spacing-md);">
+                        Spela nu
+                    </a>
+                {% else %}
+                    <button class="btn btn-secondary" disabled style="margin-top: var(--spacing-md);">
+                        Kommer snart
+                    </button>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% if recent_games %}
+    <section class="card">
+        <div class="card-header">
+            <h2 class="card-title">📊 Senaste spelen</h2>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Spel</th>
+                        <th>Insats</th>
+                        <th>Resultat</th>
+                        <th>Vinst/Förlust</th>
+                        <th>Datum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for game in recent_games %}
+                    <tr>
+                        <td>{{ game.game_name }}</td>
+                        <td>{{ "%.2f"|format(game.bet_amount) }} kr</td>
+                        <td>
+                            {% if game.result == 'win' %}
+                                <span class="result-win">✅ Vinst</span>
+                            {% elif game.result == 'near_win' %}
+                                <span class="result-win">👍 Nära</span>
+                            {% elif game.result == 'push' %}
+                                <span class="result-push">🤝 Oavgjort</span>
+                            {% else %}
+                                <span class="result-loss">❌ Förlust</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if game.winnings > 0 %}
+                                <span class="result-win">+{{ "%.2f"|format(game.winnings) }} kr</span>
+                            {% elif game.winnings < 0 %}
+                                <span class="result-loss">{{ "%.2f"|format(game.winnings) }} kr</span>
+                            {% else %}
+                                <span class="result-push">{{ "%.2f"|format(game.winnings) }} kr</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ game.played_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="text-align: center; margin-top: var(--spacing-md);">
+            <a href="{{ url_for('history') }}" class="btn btn-secondary">
+                Se hela historiken
+            </a>
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ "%.2f"|format(user.balance) }}</div>
+            <div class="stat-label">Nuvarande saldo (kr)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ recent_games|length }}</div>
+            <div class="stat-label">Senaste spel</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ games|length }}</div>
+            <div class="stat-label">Tillgängliga spel</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">🎁</div>
+            <div class="stat-label">Välkomstbonus aktiverad</div>
+        </div>
+    </section>
+</div>
+{% endblock %}

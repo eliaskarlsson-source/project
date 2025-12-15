@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Välkommen till Casino Royale{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero fade-in">
+        <h1>🎰 Välkommen till Casino Royale</h1>
+        <p>Sveriges modernaste online casino med de bästa spelen!</p>
+        <div class="flex-center gap-3" style="margin-top: var(--spacing-lg);">
+            <a href="{{ url_for('register') }}" class="btn btn-gold">Kom igång nu - 1000 kr gratis!</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Logga in</a>
+        </div>
+    </div>
+
+    <section style="margin: var(--spacing-xl) 0;">
+        <h2 style="text-align: center; color: var(--accent-green); margin-bottom: var(--spacing-lg);">
+            Våra populära spel
+        </h2>
+        
+        <div class="games-grid">
+            <div class="game-card">
+                <div class="game-icon">🎲</div>
+                <h3>Tärningsspel</h3>
+                <p>Kasta två tärningar och gissa summan. Exakt gissning ger 5x vinst!</p>
+                <div class="game-meta">
+                    <span>Min insats: 10 kr</span>
+                    <span>Max insats: 500 kr</span>
+                </div>
+                <a href="{{ url_for('register') }}" class="btn btn-primary" style="margin-top: var(--spacing-md);">
+                    Spela nu
+                </a>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🃏</div>
+                <h3>Blackjack</h3>
+                <p>Klassiskt kortspel mot dealern. Försök komma så nära 21 som möjligt!</p>
+                <div class="game-meta">
+                    <span>Min insats: 20 kr</span>
+                    <span>Max insats: 1000 kr</span>
+                </div>
+                <a href="{{ url_for('register') }}" class="btn btn-primary" style="margin-top: var(--spacing-md);">
+                    Spela nu
+                </a>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🎡</div>
+                <h3>Roulette</h3>
+                <p>Snurra hjulet och satsa på röd eller svart. Kommer snart!</p>
+                <div class="game-meta">
+                    <span>Min insats: 10 kr</span>
+                    <span>Max insats: 500 kr</span>
+                </div>
+                <button class="btn btn-secondary" disabled style="margin-top: var(--spacing-md);">
+                    Kommer snart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="card" style="margin: var(--spacing-xl) 0;">
+        <div class="card-header">
+            <h2 class="card-title">Varför välja Casino Royale?</h2>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">🎁</div>
+                <div class="stat-label">1000 kr välkomstbonus</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">🔒</div>
+                <div class="stat-label">Säker och trygg</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">⚡</div>
+                <div class="stat-label">Snabba utbetalningar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">📱</div>
+                <div class="stat-label">Mobilanpassat</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <h2 class="card-title">Så kommer du igång</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">1️⃣</div>
+                <h3 style="color: var(--accent-green); margin-bottom: var(--spacing-sm);">Registrera dig</h3>
+                <p style="color: var(--text-gray);">Skapa ett konto på under 1 minut och få 1000 kr att spela för.</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">2️⃣</div>
+                <h3 style="color: var(--accent-green); margin-bottom: var(--spacing-sm);">Välj ditt spel</h3>
+                <p style="color: var(--text-gray);">Välj mellan tärningsspel, blackjack och mycket mer.</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">3️⃣</div>
+                <h3 style="color: var(--accent-green); margin-bottom: var(--spacing-sm);">Vinn stort!</h3>
+                <p style="color: var(--text-gray);">Placera din insats och vinn upp till 5x din insats!</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
